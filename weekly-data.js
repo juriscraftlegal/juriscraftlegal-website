@@ -9,7 +9,7 @@
    4. LAST UPDATED: change the "lastUpdated" date near the top (e.g. "18 December 2026") each time you upload a new week; it appears under the Latest Judgments / newsletter tabs.
    If this file is missing or has an error, the website shows its built-in content instead. */
 window.JCL_WEEKLY={
- "lastUpdated": "11 December 2026",
+ "lastUpdated": "26 December 2026",
  "maximStart": "2026-12-07",
  "maxims": [
   [
@@ -453,6 +453,34 @@ window.JCL_WEEKLY={
  },
  "editions": [
   [
+   "Edition No. 006",
+   "Published 26 December 2026 \u00b7 Reporting period 18\u201324 December 2026",
+   [
+    "Canada: Quebec\u2019s random traffic stops struck down",
+    "UK: Meta loses challenge to Ofcom\u2019s fines formula",
+    "India: No full toll on broken or unfinished highways",
+    "Kenya: US health pacts stay void",
+    "EU: Packaging representative rule suspended",
+    "USA: Five-year Farm Bill signed into law",
+    "Argentina: Online betting advertising banned",
+    "New Zealand: Damages possible for judicial rights breaches"
+   ]
+  ],
+  [
+   "Edition No. 005",
+   "Published 18 December 2026 \u00b7 Reporting period 11\u201317 December 2026",
+   [
+    "EU: General Court annuls Nvidia/Run:ai merger review",
+    "South Africa: ConCourt says rape law leaves survivors unprotected",
+    "India: No general TET for qualified special educators",
+    "Ghana: Dual citizens cleared for top public offices",
+    "EU: First subsidiarity case by a parliament fails",
+    "USA: Alabama map rulings vacated as moot",
+    "Brazil: Supreme Court upholds sentencing law",
+    "Australia: A$15m penalty for wheat benchmark rigging"
+   ]
+  ],
+  [
    "Edition No. 004",
    "Published 11 December 2026 · Reporting period 4–10 December 2026",
    [
@@ -478,34 +506,6 @@ window.JCL_WEEKLY={
     "USA: Supreme Court hears AR-15 ban challenge",
     "Argentina: Congress called to extraordinary sessions",
     "Australia: High Court rejects CBA shareholder claims"
-   ]
-  ],
-  [
-   "Edition No. 002",
-   "Published 27 November 2026 · Reporting period 20–26 November 2026",
-   [
-    "International: COP31 ends without an “Antalya Pact”",
-    "EU: Commission proposes the EU Quantum Act",
-    "India: Supreme Court strikes down Bihar remission rule",
-    "Kenya: Sexual offences cannot be settled informally",
-    "UK: Trade-deal challenge not an Aarhus costs case",
-    "USA: Court blocks second birthright-citizenship order",
-    "Chile: Data-protection law start moved to October 2027",
-    "Australia: Parliament passes digital duty of care"
-   ]
-  ],
-  [
-   "Edition No. 001",
-   "Published 21 November 2026 · Reporting period 13–19 November 2026",
-   [
-    "UK: Tribunal rejects secrecy over the Apple notice",
-    "Argentina: Congress approves joining the Patent Cooperation Treaty",
-    "India: New validity rules for pollution certificates",
-    "Kenya: Treasury Secretary and Attorney General held in contempt",
-    "EU: Council adopts cross-border adult-protection rules",
-    "USA: Senate passes a federal permitting overhaul (bill, not yet law)",
-    "Argentina: Permanent disability-support regime approved",
-    "Australia: Defence base-protection bill clears the Senate (bill, not yet law)"
    ]
   ]
  ]
