@@ -9,7 +9,7 @@
    4. LAST UPDATED: change the "lastUpdated" date near the top (e.g. "18 December 2026") each time you upload a new week; it appears under the Latest Judgments / newsletter tabs.
    If this file is missing or has an error, the website shows its built-in content instead. */
 window.JCL_WEEKLY={
- "lastUpdated": "26 December 2026",
+ "lastUpdated": "1 January 2027",
  "maximStart": "2026-12-07",
  "maxims": [
   [
@@ -453,6 +453,20 @@ window.JCL_WEEKLY={
  },
  "editions": [
   [
+   "Edition No. 007",
+   "Published 1 January 2027 \u00b7 Reporting period 25\u201331 December 2026",
+   [
+    "China: Fire and rescue personnel law adopted",
+    "USA: Kayleigh\u2019s Law and a veterans\u2019 act signed",
+    "India: Surprise school inspections ordered on menstrual hygiene",
+    "Kenya: MultiChoice denied Supreme Court hearing (report)",
+    "EU: Two fiscal simplification regulations in force (report)",
+    "Chile: Public-sector pay readjustment law published",
+    "Canada and Mexico: no major verified development",
+    "Antarctica: no major verified development"
+   ]
+  ],
+  [
    "Edition No. 006",
    "Published 26 December 2026 \u00b7 Reporting period 18\u201324 December 2026",
    [
@@ -492,20 +506,6 @@ window.JCL_WEEKLY={
     "USA: Wider reach for video privacy law",
     "Brazil: Majority backs sentence-reduction law",
     "Australia: No term extension for drug formulations"
-   ]
-  ],
-  [
-   "Edition No. 003",
-   "Published 4 December 2026 · Reporting period 27 November–3 December 2026",
-   [
-    "UK: Supreme Court sets aside $502m Optis award",
-    "Canada: Supreme Court largely upholds Quebec’s Bill 21",
-    "India: LPG cylinders are not “packing material”",
-    "South Africa: ConCourt upholds NHI Act law-making process",
-    "EU: Commission overstepped on ETS free allocation",
-    "USA: Supreme Court hears AR-15 ban challenge",
-    "Argentina: Congress called to extraordinary sessions",
-    "Australia: High Court rejects CBA shareholder claims"
    ]
   ]
  ]
