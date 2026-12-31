@@ -2642,92 +2642,32 @@ new MutationObserver(sch).observe(document.body,{childList:true,subtree:true,cha
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sch);sch()})();
 </script>
 
-<!-- SEASONAL LOGO DECORATION: festive wreath and red bow on the header logo, shown on the front page (home section) only, START to END (visitor local date).
-     To reuse for another occasion, change the dates (and the drawing) below. -->
-<style id="jcl-wreath-css">
-#jclwr{position:fixed;left:0;top:0;z-index:2147480000;pointer-events:none;display:none;overflow:visible}
-#jclwr .bow{transform-origin:50px 20px;animation:jclsw 4.5s ease-in-out infinite alternate}
-@keyframes jclsw{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-#jclwr .tw{animation:jcltw 1.8s ease-in-out infinite alternate}#jclwr .tw2{animation:jcltw 2.3s ease-in-out infinite alternate-reverse}
-@keyframes jcltw{from{opacity:.55}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){#jclwr .bow,#jclwr .tw,#jclwr .tw2{animation:none}}
-</style>
-<script id="jcl-wreath-js">
-(function(){
-var START="2026-12-20",END="2026-12-31";
-var d=new Date(),p=function(n){return("0"+n).slice(-2)},T=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
-if(!/[?&]xmas=1/.test(location.search)&&(T<START||T>END))return;
-var NS="http://www.w3.org/2000/svg",svg=null,logo=null;
-function el(n,a,par){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(par)par.appendChild(e);return e}
-function build(){
- svg=el("svg",{id:"jclwr",viewBox:"0 0 100 100","aria-hidden":"true"});
- var g=el("g",{},svg),R=34.5,i,a,x,y;
- for(i=0;i<30;i++){a=i/30*6.2832;x=50+R*Math.cos(a);y=50+R*Math.sin(a);el("ellipse",{cx:x,cy:y,rx:6.2,ry:2.7,fill:i%2?"#1E7B3A":"#2F9E4F",transform:"rotate("+(a*57.2958+90+(i%2?25:-25))+" "+x+" "+y+")"},g)}
- for(i=0;i<30;i++){a=(i+.5)/30*6.2832;x=50+(R+.5)*Math.cos(a);y=50+(R+.5)*Math.sin(a);el("ellipse",{cx:x,cy:y,rx:4.6,ry:2,fill:"#16622E",transform:"rotate("+(a*57.2958+90)+" "+x+" "+y+")"},g)}
- var B=[[10,"#D3162F"],[55,"#D3162F"],[100,"#D3162F"],[190,"#D3162F"],[235,"#D3162F"],[280,"#D3162F"],[330,"#D3162F"]];
- B.forEach(function(b){a=b[0]*.017453;el("circle",{cx:50+(R+.5)*Math.cos(a),cy:50+(R+.5)*Math.sin(a),r:2.2,fill:b[1]},g)});
- [[30,"tw"],[78,"tw2"],[150,"tw"],[210,"tw2"],[255,"tw"],[305,"tw2"],[350,"tw"]].forEach(function(b){a=b[0]*.017453;var c=el("circle",{cx:50+(R-1)*Math.cos(a),cy:50+(R-1)*Math.sin(a),r:1.7,fill:"#FFD24D","class":b[1]},g)});
- var df=el("defs",{},svg),gr=el("linearGradient",{id:"jclbg",x1:0,y1:0,x2:0,y2:1},df);
- el("stop",{offset:"0","stop-color":"#F2404F"},gr);el("stop",{offset:".55","stop-color":"#D5162E"},gr);el("stop",{offset:"1","stop-color":"#A50F24"},gr);
- var bow=el("g",{"class":"bow"},svg);var t=el("g",{transform:"translate(50 19.5) scale(.82)"},bow);
- /* tails */
- var tg=el("g",{transform:"scale(1 .7)"},t);
- el("path",{d:"M-3 4 C-8 14 -15 23 -23 31 L-14 29.5 L-12 37 C-7 26 -3 16 0 7 Z",fill:"#A50F24",stroke:"#80091a","stroke-width":.5},tg);
- el("path",{d:"M3 4 C8 14 15 23 23 31 L14 29.5 L12 37 C7 26 3 16 0 7 Z",fill:"#C0152B",stroke:"#80091a","stroke-width":.5},tg);
- el("path",{d:"M-5 8 C-9 15 -14 21 -19 27",fill:"none",stroke:"#EE5463","stroke-width":.9,"stroke-linecap":"round",opacity:.7},tg);
- /* loops */
- el("path",{d:"M-3 1 C-9 -17 -34 -19 -32 -3 C-30 12 -12 10 -3 4 Z",fill:"url(#jclbg)",stroke:"#80091a","stroke-width":.6},t);
- el("path",{d:"M3 1 C9 -17 34 -19 32 -3 C30 12 12 10 3 4 Z",fill:"url(#jclbg)",stroke:"#80091a","stroke-width":.6},t);
- el("path",{d:"M-5 2 C-10 -8 -23 -10 -26 -4 C-25 3 -14 6 -5 4 Z",fill:"#B30F26",opacity:.55},t);
- el("path",{d:"M5 2 C10 -8 23 -10 26 -4 C25 3 14 6 5 4 Z",fill:"#B30F26",opacity:.55},t);
- el("path",{d:"M-8 -9 C-16 -14 -26 -13 -29 -6",fill:"none",stroke:"#FF8F9B","stroke-width":1.3,"stroke-linecap":"round"},t);
- el("path",{d:"M8 -9 C16 -14 26 -13 29 -6",fill:"none",stroke:"#FF8F9B","stroke-width":1.3,"stroke-linecap":"round"},t);
- /* knot */
- el("ellipse",{cx:0,cy:2,rx:6.2,ry:5.4,fill:"url(#jclbg)",stroke:"#80091a","stroke-width":.7},t);
- el("path",{d:"M-3.5 .2 C-1 -1.4 1.5 -1.4 3.5 .2",fill:"none",stroke:"#FF8F9B","stroke-width":.9,"stroke-linecap":"round"},t);
- document.body.appendChild(svg);
-}
-function place(){
- var h=document.querySelector("header");if(!h)return;
- var im=h.querySelector("img");if(!im)return;
- var r=im.getBoundingClientRect();
- if(!r.width){svg.style.display="none";return}
- var s=r.width/0.645; /* overlay is 1/0.645 of the logo so the logo fills the wreath */
- var hm=document.getElementById("home"),on=!hm||hm.getBoundingClientRect().bottom>r.bottom;
- svg.style.opacity=on?"1":"0";svg.style.transition="opacity .35s ease";
- svg.style.display="block";svg.style.width=s+"px";svg.style.height=s+"px";
- svg.style.left=(r.left+r.width/2-s/2)+"px";svg.style.top=(r.top+r.height/2-s/2)+"px";
-}
-function tick(){place();requestAnimationFrame(tick)}
-function go(){build();tick()}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
-})();
-</script>
+
 <style id="jcl-wish-css">
-#jclwish{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:9px;display:flex;justify-content:center;max-width:calc(100% - 40px);pointer-events:none;z-index:5;animation:jclwf 1.2s ease both}
-#jclwish .w{display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:9px 22px;border:1px solid rgba(201,162,91,.55);border-radius:999px;background:rgba(10,28,48,.55);backdrop-filter:blur(3px);color:#f3e3bd;font:italic 700 16px/1.35 Georgia,"Times New Roman",serif;letter-spacing:.2px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.25)}
-#jclwish .w b{font-style:normal;font-weight:800;color:#e0b25a}
-#jclwish .s{color:#e0b25a;font-style:normal;animation:jclwt 2.4s ease-in-out infinite alternate}
-#jclwish .s2{animation-delay:1.2s}
-@keyframes jclwf{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes jclwt{from{opacity:.35}to{opacity:1}}
-@media(max-width:640px){#jclwish .tm,#jclwish .s{display:none}#jclwish .w{white-space:nowrap}#jclwish{top:10px}#jclwish .w{font-size:12.5px;padding:6px 14px;border-radius:16px;gap:7px}}
-@media(max-width:380px){#jclwish .w{font-size:11px;padding:6px 10px}}
-@media(prefers-reduced-motion:reduce){#jclwish,#jclwish .s{animation:none}}
+#jclwish{background:#fff;position:relative;z-index:49}
+#jclwish .in{margin:0 auto;width:100%;max-width:var(--jcl-w,1280px);display:flex;align-items:center;min-height:30px}
+#jclwish p{margin:0;padding:7px 0 2px;text-align:center;font-family:"Cormorant Garamond","Playfair Display",Georgia,serif;font-style:italic;font-weight:700;font-size:27px;line-height:1.2;color:#102a43;letter-spacing:normal}
+@media(max-width:900px){#jclwish p{font-size:22px}}
+@media(max-width:640px){#jclwish .tm{display:none}#jclwish p{font-size:16px;padding-top:6px;white-space:nowrap}}
+@media(max-width:380px){#jclwish p{font-size:14.5px}}@media(max-width:340px){#jclwish p{font-size:13px}}
+#jclwish p:before,#jclwish p:after{content:"";display:inline-block;width:1.05em;height:1.05em;vertical-align:-.16em;margin:0 .45em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='12' cy='6.2' rx='3.2' ry='5' fill='%23c5a46d' transform='rotate(0 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='3.2' ry='5' fill='%23c5a46d' transform='rotate(72 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='3.2' ry='5' fill='%23c5a46d' transform='rotate(144 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='3.2' ry='5' fill='%23c5a46d' transform='rotate(216 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='3.2' ry='5' fill='%23c5a46d' transform='rotate(288 12 12)'/%3E%3Ccircle cx='12' cy='12' r='2.8' fill='%23102a43'/%3E%3C/svg%3E") center/contain no-repeat}
+@media(max-width:640px){#jclwish p:before,#jclwish p:after{width:.95em;height:.95em;margin:0 .3em}}
 </style>
 <script id="jcl-wish-js">(function(){try{
-var START="2026-12-20",END="2026-12-31",d=new Date(),p=function(n){return(n<10?"0":"")+n},T=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
+var START="2026-12-28",END="2027-01-07",d=new Date(),p=function(n){return(n<10?"0":"")+n},T=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
 if(!/[?&]xmas=1/.test(location.search)&&(T<START||T>END))return;
-function add(){var h=document.getElementById("home");if(!h||document.getElementById("jclwish"))return;
-var cs=getComputedStyle(h);if(cs.position==="static")h.style.position="relative";
-var e=document.createElement("div");e.id="jclwish";e.setAttribute("aria-label","Christmas greeting");
-e.innerHTML='<div class="w"><span class="s">\u2736</span><span>Wishing you a very <b>Merry Christmas</b> and a Happy New Year<span class="tm"> \u2014 Team Juris Craft Legal</span></span><span class="s s2">\u2736</span></div>';
-h.appendChild(e)}
+function add(){var hd=document.querySelector("header"),h=document.getElementById("home"),w=document.getElementById("jclwish");
+if(!hd||!h){if(w)w.style.display="none";return}
+var inner=hd.firstElementChild;
+if(!w){w=document.createElement("div");w.id="jclwish";w.setAttribute("aria-label","New Year greeting");
+w.innerHTML='<div class="'+(inner?inner.className.replace(/\bflex\b|\bh-\[72px\]|\bitems-center\b|\bjustify-between\b|\bgap-6\b/g,"").trim():"mx-auto w-full max-w-site px-5 sm:px-6 lg:px-8")+'"><p>Wishing you a very Happy New Year 2027<span class="tm"> \u2014 Team Juris Craft Legal</span></p></div>';
+hd.parentNode.insertBefore(w,hd)}
+w.style.display=""}
 var n=0,t=setInterval(function(){add();if(document.getElementById("jclwish")||++n>40)clearInterval(t)},250);
-setInterval(add,2000);
+setInterval(add,1000);
 }catch(e){}})();</script>
 <script id="jcl-snow-js">(function(){try{
-var START="2026-12-20",END="2026-12-31",d=new Date(),p=function(n){return(n<10?"0":"")+n},T=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
+var START="2026-12-28",END="2027-01-07",d=new Date(),p=function(n){return(n<10?"0":"")+n},T=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
 if(!/[?&]xmas=1/.test(location.search)&&(T<START||T>END))return;
 if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 var cv,cx,W=0,H=0,fl=[],raf=0,dpr=Math.min(window.devicePixelRatio||1,2),h;
@@ -2748,5 +2688,37 @@ cv.style.cssText="position:absolute;left:0;top:0;pointer-events:none;z-index:4";
 h.appendChild(cv);cx=cv.getContext("2d");size();addEventListener("resize",size);addEventListener("scroll",kick,{passive:true});document.addEventListener("visibilitychange",kick);kick()}
 var n=0,t=setInterval(function(){add();if(document.getElementById("jclsnow")||++n>40)clearInterval(t)},250);
 setInterval(function(){if(!document.getElementById("jclsnow")){cv=null;add()}else kick()},2000);
+}catch(e){}})();</script>
+<style id="jcl-mag-css">
+#jclmag{background:#102a43;color:#fff;border-top:3px solid #c5a46d;border-bottom:3px solid #c5a46d}
+#jclmag .in{margin:0 auto;max-width:1152px;padding:26px 24px;display:flex;align-items:center;gap:28px}
+#jclmag img{width:112px;height:auto;border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.45);flex:none;border:1px solid rgba(197,164,109,.6)}
+#jclmag .tx{flex:1;min-width:0}
+#jclmag .ey{font:700 12px/1.2 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c5a46d}
+#jclmag h2{margin:8px 0 0;font:700 30px/1.15 "Playfair Display",Georgia,serif;color:#fff}
+#jclmag p{margin:8px 0 0;font:400 15.5px/1.55 Inter,system-ui,sans-serif;color:#d9e2ec;max-width:640px}
+#jclmag a.bt{display:inline-flex;align-items:center;gap:10px;flex:none;padding:14px 26px;border-radius:8px;background:#c5a46d;color:#102a43;font:700 15px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+#jclmag a.bt:hover{background:#d9bb82}
+@media(max-width:760px){#jclmag .in{flex-wrap:wrap;gap:16px;padding:22px 20px}#jclmag img{width:84px}#jclmag h2{font-size:23px}#jclmag p{font-size:14.5px}#jclmag a.bt{width:100%;justify-content:center}#jclmag .tx{flex:1 1 calc(100% - 110px)}}
+</style>
+<script id="jcl-mag-js">(function(){try{
+var PDF="Global-Legal-Review-December-2026.pdf",COV="magazine-cover.jpg";
+function band(){var h=document.getElementById("home");if(!h||document.getElementById("jclmag"))return;
+var d=document.createElement("section");d.id="jclmag";d.setAttribute("aria-label","Monthly magazine");
+d.innerHTML='<div class="in"><a href="'+PDF+'" target="_blank" rel="noopener" aria-label="Open the Global Legal Review, December 2026"><img src="'+COV+'" alt="Cover of Global Legal Review, December 2026" width="112"></a><div class="tx"><div class="ey">Monthly Magazine &middot; Free to read</div><h2>Global Legal Review &mdash; December 2026</h2><p>Verified global legal news, landmark judgments and regulatory developments from all major continents, in one issue. Updated to 31 December 2026.</p></div><a class="bt" href="'+PDF+'" target="_blank" rel="noopener">Read the magazine (PDF) <span aria-hidden="true">&rarr;</span></a></div>';
+h.parentNode.insertBefore(d,h.nextSibling)}
+function foot(){if(document.getElementById("jclmagf"))return;var ps=document.querySelectorAll("p");for(var i=0;i<ps.length;i++){var p=ps[i];if(/All rights reserved\.$/.test(p.textContent)&&/^\u00a9/.test(p.textContent)){var ul=p.nextElementSibling;if(ul&&ul.tagName==="UL"){var li=document.createElement("li");li.innerHTML='<a id="jclmagf" href="'+PDF+'" target="_blank" rel="noopener" style="font-weight:600">Global Legal Review</a>';ul.insertBefore(li,ul.firstChild)}}}}
+function run(){band();foot()}
+run();new MutationObserver(run).observe(document.body,{childList:true,subtree:true})
+}catch(e){}})();</script>
+<script id="jcl-intv-js">(function(){try{
+var U="verify-internship.html";
+function foot(){if(document.getElementById("jclintf"))return;var ps=document.querySelectorAll("p");for(var i=0;i<ps.length;i++){var p=ps[i];if(/All rights reserved\.$/.test(p.textContent)&&/^\u00a9/.test(p.textContent)){var ul=p.nextElementSibling;if(ul&&ul.tagName==="UL"){var li=document.createElement("li");li.innerHTML='<a id="jclintf" href="'+U+'" style="font-weight:600">Verify Internship Certificate</a>';var a=ul.querySelector('a[href="#verify"]');if(a&&a.parentNode&&a.parentNode.parentNode===ul)ul.insertBefore(li,a.parentNode.nextSibling);else ul.appendChild(li)}}}}
+function ver(){var t=document.getElementById("ver-title");if(!t||document.getElementById("jclintv"))return;var box=t.parentNode;
+var d=document.createElement("div");d.id="jclintv";d.style.cssText="max-width:760px;margin:0 auto;padding:18px 24px 0";
+d.innerHTML='<div style="border:1px solid #B8962E;background:#FBF7EC;border-radius:8px;padding:14px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap"><p style="margin:0;color:#102a43;line-height:1.5;font-size:16px"><b>Have an internship certificate?</b> Internship certificates are checked on a separate page.</p><a href="'+U+'" style="background:#102a43;color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:6px;font-size:15px">Verify internship certificate &rarr;</a></div>';
+var host=box.closest("section")||box.parentNode;host.parentNode.insertBefore(d,host.nextSibling)}
+function run(){foot();ver()}
+run();new MutationObserver(run).observe(document.body,{childList:true,subtree:true})
 }catch(e){}})();</script>
 </body></html>
